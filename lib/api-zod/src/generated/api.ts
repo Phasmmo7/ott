@@ -323,6 +323,76 @@ export const GetSpendingAnalyticsResponse = zod.object({
 });
 
 /**
+ * @summary List payment history for the current user
+ */
+export const ListPaymentsResponseItem = zod.object({
+  id: zod.number(),
+  subscriptionId: zod.number(),
+  userId: zod.string(),
+  amount: zod.number(),
+  paidAt: zod.coerce.date(),
+  status: zod.string(),
+  subscriptionName: zod.string().nullish(),
+  subscriptionLogoColor: zod.string().nullish(),
+});
+export const ListPaymentsResponse = zod.array(ListPaymentsResponseItem);
+
+/**
+ * @summary Make a payment for a subscription
+ */
+export const MakePaymentBody = zod.object({
+  subscriptionId: zod.number(),
+  cardLast4: zod.string().optional(),
+  cardHolder: zod.string().optional(),
+});
+
+export const MakePaymentResponse = zod.object({
+  success: zod.boolean(),
+  payment: zod
+    .object({
+      id: zod.number(),
+      subscriptionId: zod.number(),
+      userId: zod.string(),
+      amount: zod.number(),
+      paidAt: zod.coerce.date(),
+      status: zod.string(),
+      subscriptionName: zod.string().nullish(),
+      subscriptionLogoColor: zod.string().nullish(),
+    })
+    .optional(),
+  subscription: zod
+    .object({
+      id: zod.number(),
+      userId: zod.string(),
+      name: zod.string(),
+      price: zod.number(),
+      billingCycle: zod.enum(["monthly", "yearly", "weekly"]),
+      startDate: zod.coerce.date(),
+      nextRenewalDate: zod.coerce.date(),
+      autoRenew: zod.boolean(),
+      category: zod.enum([
+        "streaming",
+        "music",
+        "productivity",
+        "gaming",
+        "fitness",
+        "news",
+        "other",
+      ]),
+      logoColor: zod.string().describe("Hex color for subscription logo"),
+      isActive: zod.boolean(),
+      lastUsedDate: zod.coerce.date().nullish(),
+      isWasted: zod
+        .boolean()
+        .describe("True if subscription is unused for more than 7 days"),
+      createdAt: zod.coerce.date(),
+      updatedAt: zod.coerce.date(),
+    })
+    .optional(),
+  message: zod.string(),
+});
+
+/**
  * @summary Get current authenticated user
  */
 export const GetMeResponse = zod.object({

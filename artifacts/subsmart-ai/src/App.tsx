@@ -10,6 +10,7 @@ import Login from "./pages/login"
 import Dashboard from "./pages/dashboard"
 import Subscriptions from "./pages/subscriptions"
 import Analytics from "./pages/analytics"
+import Payments from "./pages/payments"
 import Settings from "./pages/settings"
 import NotFound from "./pages/not-found"
 
@@ -59,6 +60,9 @@ function Router() {
       </Route>
       <Route path="/analytics">
         {() => <ProtectedRoute component={Analytics} />}
+      </Route>
+      <Route path="/payments">
+        {() => <ProtectedRoute component={Payments} />}
       </Route>
       <Route path="/savings">
         {() => <ProtectedRoute component={Dashboard} />}

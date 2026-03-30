@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter"
 import { SidebarProvider, Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader } from "@/components/ui/sidebar"
-import { LayoutDashboard, CreditCard, PieChart, Sparkles, Settings, LogOut, Bell, Menu } from "lucide-react"
+import { LayoutDashboard, CreditCard, PieChart, Sparkles, Settings, LogOut, Bell, Wallet } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { useGetMe } from "@workspace/api-client-react"
@@ -10,6 +10,7 @@ import { AIChatWidget } from "./ai-chat-widget"
 const navItems = [
   { title: "Dashboard", url: "/", icon: LayoutDashboard },
   { title: "Subscriptions", url: "/subscriptions", icon: CreditCard },
+  { title: "Payments", url: "/payments", icon: Wallet },
   { title: "Analytics", url: "/analytics", icon: PieChart },
   { title: "AI Savings", url: "/savings", icon: Sparkles },
   { title: "Settings", url: "/settings", icon: Settings },

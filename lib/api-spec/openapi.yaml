@@ -211,6 +211,40 @@ paths:
               schema:
                 $ref: "#/components/schemas/SpendingAnalytics"
 
+  /payments:
+    get:
+      operationId: listPayments
+      tags: [subscriptions]
+      summary: List payment history for the current user
+      responses:
+        "200":
+          description: Payment history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Payment"
+
+  /payments/pay:
+    post:
+      operationId: makePayment
+      tags: [subscriptions]
+      summary: Make a payment for a subscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MakePaymentInput"
+      responses:
+        "200":
+          description: Payment successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentResult"
+
   /auth/me:
     get:
       operationId: getMe
@@ -477,6 +511,63 @@ components:
         - amount
         - count
         - percentage
+
+    Payment:
+      type: object
+      properties:
+        id:
+          type: integer
+        subscriptionId:
+          type: integer
+        userId:
+          type: string
+        amount:
+          type: number
+        paidAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+        subscriptionName:
+          type: string
+          nullable: true
+        subscriptionLogoColor:
+          type: string
+          nullable: true
+      required:
+        - id
+        - subscriptionId
+        - userId
+        - amount
+        - paidAt
+        - status
+
+    MakePaymentInput:
+      type: object
+      properties:
+        subscriptionId:
+          type: integer
+        cardLast4:
+          type: string
+        cardHolder:
+          type: string
+      required:
+        - subscriptionId
+
+    PaymentResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        payment:
+          $ref: "#/components/schemas/Payment"
+        subscription:
+          $ref: "#/components/schemas/Subscription"
+        message:
+          type: string
+      required:
+        - success
+        - message
 
     SpendingAnalytics:
       type: object

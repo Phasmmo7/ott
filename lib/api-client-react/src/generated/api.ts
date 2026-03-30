@@ -23,6 +23,9 @@ import type {
   CreateSubscriptionInput,
   ErrorResponse,
   HealthStatus,
+  MakePaymentInput,
+  Payment,
+  PaymentResult,
   SpendingAnalytics,
   Subscription,
   UpdateSubscriptionInput,
@@ -935,6 +938,167 @@ export function useGetSpendingAnalytics<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * @summary List payment history for the current user
+ */
+export const getListPaymentsUrl = () => {
+  return `/api/payments`;
+};
+
+export const listPayments = async (
+  options?: RequestInit,
+): Promise<Payment[]> => {
+  return customFetch<Payment[]>(getListPaymentsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getListPaymentsQueryKey = () => {
+  return [`/api/payments`] as const;
+};
+
+export const getListPaymentsQueryOptions = <
+  TData = Awaited<ReturnType<typeof listPayments>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listPayments>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getListPaymentsQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof listPayments>>> = ({
+    signal,
+  }) => listPayments({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof listPayments>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ListPaymentsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listPayments>>
+>;
+export type ListPaymentsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary List payment history for the current user
+ */
+
+export function useListPayments<
+  TData = Awaited<ReturnType<typeof listPayments>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listPayments>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getListPaymentsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Make a payment for a subscription
+ */
+export const getMakePaymentUrl = () => {
+  return `/api/payments/pay`;
+};
+
+export const makePayment = async (
+  makePaymentInput: MakePaymentInput,
+  options?: RequestInit,
+): Promise<PaymentResult> => {
+  return customFetch<PaymentResult>(getMakePaymentUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(makePaymentInput),
+  });
+};
+
+export const getMakePaymentMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof makePayment>>,
+    TError,
+    { data: BodyType<MakePaymentInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof makePayment>>,
+  TError,
+  { data: BodyType<MakePaymentInput> },
+  TContext
+> => {
+  const mutationKey = ["makePayment"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof makePayment>>,
+    { data: BodyType<MakePaymentInput> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return makePayment(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type MakePaymentMutationResult = NonNullable<
+  Awaited<ReturnType<typeof makePayment>>
+>;
+export type MakePaymentMutationBody = BodyType<MakePaymentInput>;
+export type MakePaymentMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Make a payment for a subscription
+ */
+export const useMakePayment = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof makePayment>>,
+    TError,
+    { data: BodyType<MakePaymentInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof makePayment>>,
+  TError,
+  { data: BodyType<MakePaymentInput> },
+  TContext
+> => {
+  return useMutation(getMakePaymentMutationOptions(options));
+};
 
 /**
  * @summary Get current authenticated user

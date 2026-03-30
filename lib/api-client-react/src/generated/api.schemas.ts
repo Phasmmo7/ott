@@ -176,6 +176,30 @@ export interface CategoryBreakdown {
   percentage: number;
 }
 
+export interface Payment {
+  id: number;
+  subscriptionId: number;
+  userId: string;
+  amount: number;
+  paidAt: string;
+  status: string;
+  subscriptionName?: string | null;
+  subscriptionLogoColor?: string | null;
+}
+
+export interface MakePaymentInput {
+  subscriptionId: number;
+  cardLast4?: string;
+  cardHolder?: string;
+}
+
+export interface PaymentResult {
+  success: boolean;
+  payment?: Payment;
+  subscription?: Subscription;
+  message: string;
+}
+
 export interface SpendingAnalytics {
   totalMonthly: number;
   totalYearly: number;
