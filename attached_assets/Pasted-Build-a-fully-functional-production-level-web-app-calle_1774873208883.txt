@@ -1,0 +1,199 @@
+Build a fully functional, production-level web app called "SubSmart AI" — an AI-powered OTT Subscription Management Dashboard.
+
+⚡ CORE IDEA:
+A centralized platform where users can track, manage, optimize, and control all their OTT subscriptions (Netflix, Spotify, Amazon Prime, YouTube, etc.) with AI-driven insights.
+
+---
+
+🎨 UI / UX REQUIREMENTS:
+
+Design MUST match a premium fintech dark dashboard UI exactly like the reference image:
+- Dark theme with smooth gradients and glassmorphism
+- Sidebar navigation (Dashboard, Subscriptions, Transactions, Savings, Reports, Settings)
+- Rounded cards with soft shadows
+- Neon gradient highlights (purple, blue, green)
+- Smooth animations (hover, transitions, loading skeletons)
+- Fully responsive
+
+Main dashboard layout:
+1. Greeting header (Hello, User 👋)
+2. Total Subscription Spend card
+3. "Quick Actions" card (Add subscription, Renew, Cancel)
+4. Upcoming Renewals list (like expenses section)
+5. AI Insights panel (right side)
+6. Subscription usage analytics (graphs)
+7. Savings goals (like progress bars)
+
+---
+
+🔐 AUTH SYSTEM:
+
+Create full authentication:
+- Sign up page (email + password)
+- Login page
+- Logout
+- Use Firebase Auth or Supabase Auth
+- Store user session
+
+---
+
+📦 SUBSCRIPTION MANAGEMENT FEATURES:
+
+Users can:
+- Add subscription (name, price, billing cycle, start date, auto-renew toggle)
+- Edit / delete subscription
+- Toggle auto-renew ON/OFF
+- Renew subscription manually
+- View all subscriptions in cards/list
+
+Supported examples:
+Netflix, Spotify, Prime, YouTube Premium, Apple Music, etc.
+
+---
+
+📊 LIVE DATA + ANALYTICS:
+
+Make all data dynamic (NOT static):
+
+- Monthly spending calculation
+- Active vs inactive subscriptions
+- Renewal calendar
+- Category breakdown (music, video, productivity)
+
+Charts (use Recharts or Chart.js):
+- Spending over time (line chart)
+- Category distribution (pie chart)
+- Usage activity (bar chart)
+
+---
+
+🤖 AI FEATURES (VERY IMPORTANT):
+
+Integrate an AI engine (mock or OpenAI API):
+
+1. Smart Usage Detection:
+- Track last usage date of each subscription
+- If unused for X days → mark as "Wasted Subscription"
+
+2. AI Insights Panel:
+- "You haven’t used Spotify in 12 days"
+- "You can save ₹499/month by cancelling Netflix"
+- "3 overlapping streaming services detected"
+
+3. Smart Recommendations:
+- Cancel unused subscriptions
+- Suggest cheaper alternatives
+- Suggest annual vs monthly optimization
+
+4. AI Chat Assistant (floating button bottom-right):
+- Ask: "Where am I wasting money?"
+- Ask: "Which subscription should I cancel?"
+- Ask: "Show my monthly spending"
+
+---
+
+🔔 NOTIFICATIONS SYSTEM:
+
+- Show alerts for:
+  - Upcoming renewals
+  - Unused subscriptions
+  - Price increases
+- Toast notifications + badge counter
+
+---
+
+⚙️ BACKEND / DATABASE:
+
+Use Supabase or Firebase:
+Tables:
+- users
+- subscriptions
+- usage_logs
+- payments
+
+Each subscription should store:
+- name
+- price
+- billing cycle
+- last_used_date
+- auto_renew
+- category
+
+---
+
+🔄 AUTOMATION LOGIC:
+
+- Auto-check inactivity (e.g., >7 days unused)
+- Auto-flag waste
+- Auto-generate AI insights
+
+---
+
+💳 PAYMENT SIMULATION:
+
+- Add "Renew Now" button
+- Add "Cancel Subscription"
+- Simulate payment success UI
+- Toggle auto-renew
+
+---
+
+✨ ADVANCED FEATURES:
+
+- Multi-device sync
+- Export spending report (PDF)
+- Dark/light toggle (optional)
+- Profile settings
+
+---
+
+⚡ INTERACTIVITY (IMPORTANT):
+
+ALL buttons MUST work:
+- Sidebar navigation functional
+- Add/edit/delete subscriptions
+- Charts update in real-time
+- AI insights update dynamically
+- Chatbot responds with logic-based answers
+
+---
+
+📁 TECH STACK:
+
+Frontend:
+- React.js (with Vite)
+- Tailwind CSS
+- Framer Motion (animations)
+
+Backend:
+- Supabase / Firebase
+
+Charts:
+- Recharts
+
+AI:
+- OpenAI API (or mock AI logic if API not available)
+
+---
+
+🎯 FINAL OUTPUT:
+
+Deliver:
+- Fully working UI (NOT static)
+- Clean folder structure
+- Reusable components
+- Mock data if backend not connected
+- Smooth animations everywhere
+
+---
+
+🧠 BONUS (IMPORTANT FOR HACKATHON):
+
+Add a "Savings Score" (0–100):
+- Based on unused subscriptions
+- Shows how optimized user spending is
+
+---
+
+Make the app feel like a real fintech product used by millions.
+Focus on performance, smooth UX, and intelligent AI insights.

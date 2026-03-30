@@ -1,22 +1,26 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: SubSmart AI API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: subscriptions
+    description: Subscription management
+  - name: ai
+    description: AI insights and chat
+  - name: auth
+    description: Authentication
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +28,208 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /subscriptions:
+    get:
+      operationId: listSubscriptions
+      tags: [subscriptions]
+      summary: List all subscriptions for the current user
+      responses:
+        "200":
+          description: List of subscriptions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Subscription"
+    post:
+      operationId: createSubscription
+      tags: [subscriptions]
+      summary: Create a new subscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSubscriptionInput"
+      responses:
+        "201":
+          description: Subscription created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+
+  /subscriptions/{id}:
+    get:
+      operationId: getSubscription
+      tags: [subscriptions]
+      summary: Get a single subscription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Subscription found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: updateSubscription
+      tags: [subscriptions]
+      summary: Update a subscription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSubscriptionInput"
+      responses:
+        "200":
+          description: Subscription updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteSubscription
+      tags: [subscriptions]
+      summary: Delete a subscription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted successfully
+
+  /subscriptions/{id}/renew:
+    post:
+      operationId: renewSubscription
+      tags: [subscriptions]
+      summary: Manually renew a subscription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Renewal successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+
+  /subscriptions/{id}/usage:
+    post:
+      operationId: logSubscriptionUsage
+      tags: [subscriptions]
+      summary: Log usage for a subscription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Usage logged
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+
+  /ai/insights:
+    get:
+      operationId: getAiInsights
+      tags: [ai]
+      summary: Get AI-generated insights for the user's subscriptions
+      responses:
+        "200":
+          description: AI insights
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiInsightsResponse"
+
+  /ai/chat:
+    post:
+      operationId: aiChat
+      tags: [ai]
+      summary: Send a message to the AI chat assistant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiChatInput"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiChatResponse"
+
+  /analytics/spending:
+    get:
+      operationId: getSpendingAnalytics
+      tags: [subscriptions]
+      summary: Get monthly spending analytics
+      responses:
+        "200":
+          description: Spending analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SpendingAnalytics"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current authenticated user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +240,272 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        avatarUrl:
+          type: string
+          nullable: true
+        savingsScore:
+          type: integer
+          description: 0-100 savings optimization score
+      required:
+        - id
+        - name
+        - savingsScore
+
+    Subscription:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        name:
+          type: string
+        price:
+          type: number
+        billingCycle:
+          type: string
+          enum: [monthly, yearly, weekly]
+        startDate:
+          type: string
+          format: date
+        nextRenewalDate:
+          type: string
+          format: date
+        autoRenew:
+          type: boolean
+        category:
+          type: string
+          enum: [streaming, music, productivity, gaming, fitness, news, other]
+        logoColor:
+          type: string
+          description: Hex color for subscription logo
+        isActive:
+          type: boolean
+        lastUsedDate:
+          type: string
+          format: date
+          nullable: true
+        isWasted:
+          type: boolean
+          description: True if subscription is unused for more than 7 days
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - userId
+        - name
+        - price
+        - billingCycle
+        - startDate
+        - nextRenewalDate
+        - autoRenew
+        - category
+        - logoColor
+        - isActive
+        - isWasted
+        - createdAt
+        - updatedAt
+
+    CreateSubscriptionInput:
+      type: object
+      properties:
+        name:
+          type: string
+        price:
+          type: number
+        billingCycle:
+          type: string
+          enum: [monthly, yearly, weekly]
+        startDate:
+          type: string
+          format: date
+        autoRenew:
+          type: boolean
+        category:
+          type: string
+          enum: [streaming, music, productivity, gaming, fitness, news, other]
+        logoColor:
+          type: string
+      required:
+        - name
+        - price
+        - billingCycle
+        - startDate
+        - autoRenew
+        - category
+        - logoColor
+
+    UpdateSubscriptionInput:
+      type: object
+      properties:
+        name:
+          type: string
+        price:
+          type: number
+        billingCycle:
+          type: string
+          enum: [monthly, yearly, weekly]
+        startDate:
+          type: string
+          format: date
+        autoRenew:
+          type: boolean
+        category:
+          type: string
+          enum: [streaming, music, productivity, gaming, fitness, news, other]
+        logoColor:
+          type: string
+        isActive:
+          type: boolean
+
+    AiInsight:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [warning, recommendation, info]
+        title:
+          type: string
+        message:
+          type: string
+        savingsAmount:
+          type: number
+          nullable: true
+        subscriptionId:
+          type: integer
+          nullable: true
+      required:
+        - id
+        - type
+        - title
+        - message
+
+    AiInsightsResponse:
+      type: object
+      properties:
+        insights:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiInsight"
+        totalPotentialSavings:
+          type: number
+        savingsScore:
+          type: integer
+        wastedSubscriptions:
+          type: array
+          items:
+            type: integer
+      required:
+        - insights
+        - totalPotentialSavings
+        - savingsScore
+        - wastedSubscriptions
+
+    AiChatInput:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+        - message
+
+    AiChatResponse:
+      type: object
+      properties:
+        response:
+          type: string
+        relevantSubscriptions:
+          type: array
+          items:
+            type: integer
+      required:
+        - response
+        - relevantSubscriptions
+
+    SpendingDataPoint:
+      type: object
+      properties:
+        month:
+          type: string
+        amount:
+          type: number
+        year:
+          type: integer
+      required:
+        - month
+        - amount
+        - year
+
+    CategoryBreakdown:
+      type: object
+      properties:
+        category:
+          type: string
+        amount:
+          type: number
+        count:
+          type: integer
+        percentage:
+          type: number
+      required:
+        - category
+        - amount
+        - count
+        - percentage
+
+    SpendingAnalytics:
+      type: object
+      properties:
+        totalMonthly:
+          type: number
+        totalYearly:
+          type: number
+        activeCount:
+          type: integer
+        inactiveCount:
+          type: integer
+        monthlyHistory:
+          type: array
+          items:
+            $ref: "#/components/schemas/SpendingDataPoint"
+        categoryBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryBreakdown"
+        upcomingRenewals:
+          type: array
+          items:
+            $ref: "#/components/schemas/Subscription"
+      required:
+        - totalMonthly
+        - totalYearly
+        - activeCount
+        - inactiveCount
+        - monthlyHistory
+        - categoryBreakdown
+        - upcomingRenewals

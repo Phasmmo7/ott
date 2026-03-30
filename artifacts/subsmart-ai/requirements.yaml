@@ -1,0 +1,14 @@
+packages:
+  "framer-motion": "Animations and smooth transitions for premium glassmorphism feel"
+  "recharts": "Beautiful data visualization for spending analytics"
+  "date-fns": "Easy date formatting for renewal dates and billing cycles"
+  "react-hook-form": "Form state management for subscriptions"
+  "@hookform/resolvers": "Zod integration for form validation"
+  "zod": "Schema validation for subscription inputs"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility for merging tailwind classes without conflicts"
+
+images:
+  - path: "artifacts/subsmart-ai/public/images/bg-glow.png"
+    description: "Abstract soft neon gradient mesh in deep purple, cyan, and black, specifically designed as a blurred background for a premium dark mode fintech dashboard"
+    aspect_ratio: "16:9"
